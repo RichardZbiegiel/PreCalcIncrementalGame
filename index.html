@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Miners</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen 1: pick a player name (keeps saves separate on shared computers) -->
+  <section id="login-screen">
+    <h1>Math Miners</h1>
+    <p>Enter your player name to load or start your game.</p>
+    <input id="name-input" type="text" maxlength="20" placeholder="Player name" autocomplete="off">
+    <button id="start-btn">Start</button>
+  </section>
+
+  <!-- Screen 2: the game -->
+  <section id="game-screen" hidden>
+    <header>
+      <h1>Math Miners</h1>
+      <div id="stats">
+        <span>Coins: <strong id="coins">0</strong></span>
+        <span>Per second: <strong id="cps">0</strong></span>
+        <span>Streak: <strong id="streak">0</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <div id="question-panel">
+        <p id="question-text"></p>
+        <input id="answer-input" type="number" inputmode="numeric" autocomplete="off">
+        <button id="submit-btn">Check answer</button>
+        <p id="feedback" role="status"></p>
+      </div>
+
+      <div id="shop-panel">
+        <h2>Upgrades</h2>
+        <div id="shop-list"><!-- filled in by game.js --></div>
+      </div>
+    </main>
+
+    <footer>
+      <button id="export-btn">Export save</button>
+      <button id="import-btn">Import save</button>
+      <button id="switch-btn">Switch player</button>
+      <textarea id="save-box" placeholder="Your save code appears here. Paste a code here to import." hidden></textarea>
+    </footer>
+  </section>
+
+  <!-- Plain script tags (no modules) so it also works if you double-click index.html.
+       Order matters: each file can use the ones above it. -->
+  <script src="js/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
